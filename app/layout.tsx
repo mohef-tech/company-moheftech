@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Poppins, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-display",
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Mohef Tech",
-  description: "Solusi IT terbaik untuk Anda",
+  title: "Mohef Tech | Katalog Layanan IT & Konsultasi Digital",
+  description:
+    "Katalog layanan pembuatan website, sistem digital, dan konsultasi IT dengan harga transparan untuk UMKM dan bisnis.",
 };
 
 export default function RootLayout({
@@ -19,7 +27,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+    <html
+      lang="id"
+      className={`${poppins.variable} ${instrumentSerif.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );

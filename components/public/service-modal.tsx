@@ -55,43 +55,35 @@ export function ServiceModal({
   if (!service) return null;
 
   return (
-    <div className="modal-overlay" onClick={close}>
+    <div
+      className="modal-overlay"
+      onClick={close}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="service-modal-title"
+    >
       <div className="modal-box" onClick={(e) => e.stopPropagation()}>
-        {/* Header */}
         <div
           style={{
             display: "flex",
             alignItems: "flex-start",
             justifyContent: "space-between",
             gap: 16,
-            marginBottom: 24,
+            marginBottom: 16,
+            paddingBottom: 16,
+            borderBottom: "1px solid var(--color-border)",
           }}
         >
           <div>
-            <div
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 6,
-                padding: "4px 12px",
-                borderRadius: 50,
-                background: "rgba(59,130,246,0.1)",
-                border: "1px solid rgba(59,130,246,0.25)",
-                color: "#60a5fa",
-                fontSize: 11,
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                marginBottom: 10,
-              }}
-            >
+            <p className="section-kicker" style={{ marginBottom: 4 }}>
               Detail Layanan
-            </div>
+            </p>
             <h3
+              id="service-modal-title"
               style={{
-                fontSize: 22,
-                fontWeight: 700,
-                color: "#e8edf5",
+                fontSize: 20,
+                fontWeight: 600,
+                color: "var(--color-foreground)",
                 lineHeight: 1.3,
               }}
             >
@@ -100,96 +92,60 @@ export function ServiceModal({
           </div>
 
           <button
+            type="button"
             onClick={close}
-            aria-label="Tutup"
-            style={{
-              width: 36,
-              height: 36,
-              borderRadius: "50%",
-              background: "rgba(59,130,246,0.1)",
-              border: "1px solid rgba(59,130,246,0.2)",
-              color: "#94a3b8",
-              fontSize: 18,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              flexShrink: 0,
-              transition: "all 0.2s",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "rgba(59,130,246,0.2)";
-              (e.currentTarget as HTMLElement).style.color = "#e8edf5";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.background = "rgba(59,130,246,0.1)";
-              (e.currentTarget as HTMLElement).style.color = "#94a3b8";
-            }}
+            aria-label="Tutup detail layanan"
+            className="modal-close-btn"
           >
-            ✕
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
 
-        {/* Divider */}
-        <div
-          style={{
-            height: 1,
-            background: "linear-gradient(90deg, rgba(59,130,246,0.4), transparent)",
-            marginBottom: 20,
-          }}
-        />
-
-        {/* Description */}
         {service.description && (
           <p
             style={{
-              marginBottom: 24,
+              marginBottom: 20,
               whiteSpace: "pre-line",
-              color: "#94a3b8",
+              color: "var(--color-secondary)",
               fontSize: 14,
-              lineHeight: 1.7,
+              lineHeight: 1.65,
             }}
           >
             {service.description}
           </p>
         )}
 
-        {/* Pricing */}
-        <div
-          style={{
-            background: "rgba(59,130,246,0.05)",
-            border: "1px solid rgba(59,130,246,0.15)",
-            borderRadius: 12,
-            padding: 20,
-            marginBottom: 20,
-          }}
-        >
+        <div className="modal-price-box">
           <p
             style={{
               fontSize: 12,
-              fontWeight: 700,
-              color: "#60a5fa",
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-              marginBottom: 12,
+              fontWeight: 600,
+              color: "var(--color-muted)",
+              marginBottom: 8,
             }}
           >
-            💰 Opsi Harga
+            Opsi Harga
           </p>
 
           {service.priceOptions.map((option) => (
             <div key={option.id} className="modal-price-row">
-              <span style={{ fontSize: 14, color: "#94a3b8" }}>{option.label}</span>
-              <span
-                style={{
-                  fontSize: 15,
-                  fontWeight: 700,
-                  background: "linear-gradient(135deg, #3b82f6, #06b6d4)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
+              <span style={{ fontSize: 14, color: "var(--color-secondary)" }}>
+                {option.label}
+              </span>
+              <span className="modal-price-value">
                 {option.price !== null ? formatRupiah(option.price) : "Konsultasi"}
               </span>
             </div>
@@ -199,12 +155,11 @@ export function ServiceModal({
         <p
           style={{
             fontSize: 12,
-            color: "#475569",
+            color: "var(--color-muted)",
             marginBottom: 20,
-            fontStyle: "italic",
           }}
         >
-          * Harga dapat menyesuaikan kondisi dan kebutuhan spesifik.
+          Harga dapat menyesuaikan kondisi dan kebutuhan spesifik.
         </p>
 
         <a
@@ -215,9 +170,22 @@ export function ServiceModal({
           target="_blank"
           rel="noopener noreferrer"
           className="btn-whatsapp"
-          style={{ width: "100%", justifyContent: "center" }}
+          style={{ width: "100%" }}
         >
-          <span>💬</span> Konsultasi via WhatsApp
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth={1.75}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          Konsultasi via WhatsApp
         </a>
       </div>
     </div>
