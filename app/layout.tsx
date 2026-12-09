@@ -16,9 +16,9 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Mohef Tech | Katalog Layanan IT & Konsultasi Digital",
+  title: "Mohef Tech | Pengelolaan IT Satu Pintu & Sistem Digital Perusahaan",
   description:
-    "Katalog layanan pembuatan website, sistem digital, dan konsultasi IT dengan harga transparan untuk UMKM dan bisnis.",
+    "Mitra pengelolaan IT satu pintu untuk perusahaan: pengelolaan IT berlangganan, pengembangan software, database, AI, dan infrastruktur perangkat.",
 };
 
 export default function RootLayout({
@@ -29,6 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="id"
+      data-scroll-behavior="smooth"
       className={`${poppins.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>

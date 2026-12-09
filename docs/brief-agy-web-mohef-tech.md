@@ -30,7 +30,7 @@ Website live saat ini: https://company-moheftech.vercel.app
 - Tiga kelompok layanan: pengelolaan IT berlangganan; software/database/AI; infrastruktur/perangkat.
 - Katalog tarif ritel dipertahankan sebagai halaman pendukung `/katalog`, bukan wajah utama.
 - Portfolio diarahkan menjadi studi kasus masalah–solusi–hasil/peran.
-- CTA utama: Minta Audit IT.
+- CTA utama: Minta Audit IT (mengarah ke `#kontak` / `/#kontak` sesuai PRD).
 - Teknologi yang sudah berjalan dipertahankan; pembangunan ulang Rust ditunda.
 - Jangan mengklaim PT/CV, tim besar, SLA, harga paket, wilayah layanan, atau hasil bisnis yang belum diputuskan/terverifikasi.
 - Pembagian mitra internal tidak dibuka di web.
