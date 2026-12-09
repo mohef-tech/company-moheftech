@@ -41,6 +41,7 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+.agent
 
 PRD_moheftechcompany_v1.1.md
 progress.txt
